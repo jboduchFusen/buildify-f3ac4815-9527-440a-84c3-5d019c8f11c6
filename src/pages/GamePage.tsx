@@ -36,6 +36,12 @@ const GamePage = () => {
       return;
     }
     setCurrentLevel(level);
+
+    // Reset object lists so re-mounting (React StrictMode) does not duplicate bodies
+    catsRef.current = [];
+    dogsRef.current = [];
+    obstaclesRef.current = [];
+    currentCatRef.current = null;
     
     // Create engine
     const engine = Engine.create({
@@ -204,13 +210,10 @@ const GamePage = () => {
     
     // Cleanup
     return () => {
-      if (renderRef.current) {
-        Render.stop(renderRef.current);
-        World.clear(engine.world, false);
-        Engine.clear(engine);
-        renderRef.current.canvas.remove();
-        renderRef.current.textures = {};
-      }
+      Events.off(render, 'afterRender');
+      Events.off(engine, 'collisionStart');
+      Render.stop(render);
+      Engine.clear(engine);
     };
   }, [levelId, navigate]);
   
