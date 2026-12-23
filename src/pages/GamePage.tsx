@@ -62,6 +62,11 @@ const GamePage = () => {
     });
     renderRef.current = render;
     
+    // Ground top is the reference line; the slingshot post stands on it
+    const groundTop = window.innerHeight - 100;
+    // Post is 90px tall on the ground; the cat rests on top of it (radius 30)
+    slingshotRef.current = { x: 200, y: groundTop - 120 };
+
     // Create ground
     const ground = Bodies.rectangle(
       window.innerWidth / 2, 
@@ -81,7 +86,7 @@ const GamePage = () => {
     // Create slingshot base (visual only)
     const slingshotBase = Bodies.rectangle(
       slingshotRef.current.x,
-      slingshotRef.current.y + 40,
+      groundTop - 40,
       20,
       80,
       {
@@ -92,7 +97,7 @@ const GamePage = () => {
           lineWidth: 2
         },
         collisionFilter: {
-          group: -1  // Don't collide with anything
+          mask: 0  // Visual only, no collisions
         }
       }
     );
@@ -219,16 +224,19 @@ const GamePage = () => {
   
   // Setup level elements
   const setupLevel = (level: any, engine: Matter.Engine) => {
+    // Level layouts were designed with ground at y=560; move them onto the real ground
+    const levelDy = (window.innerHeight - 100) - 560;
+
     // Create obstacles
     level.obstacles.forEach((obstacle: any) => {
-      const body = createObstacle(obstacle);
+      const body = createObstacle({ ...obstacle, y: obstacle.y + levelDy });
       World.add(engine.world, body);
       obstaclesRef.current.push(body);
     });
     
     // Create dogs (targets)
     level.dogs.forEach((dog: any) => {
-      const body = createDog(dog);
+      const body = createDog({ ...dog, y: dog.y + levelDy });
       World.add(engine.world, body);
       dogsRef.current.push(body);
     });
