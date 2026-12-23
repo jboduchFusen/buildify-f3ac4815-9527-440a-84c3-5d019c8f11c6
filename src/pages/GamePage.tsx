@@ -364,19 +364,19 @@ const GamePage = () => {
     // Add event listeners
     canvas.addEventListener('mousedown', handleStart);
     canvas.addEventListener('mousemove', handleMove);
-    canvas.addEventListener('mouseup', handleEnd);
+    window.addEventListener('mouseup', handleEnd);
     canvas.addEventListener('touchstart', handleStart);
     canvas.addEventListener('touchmove', handleMove);
-    canvas.addEventListener('touchend', handleEnd);
+    window.addEventListener('touchend', handleEnd);
     
     // Cleanup
     return () => {
       canvas.removeEventListener('mousedown', handleStart);
       canvas.removeEventListener('mousemove', handleMove);
-      canvas.removeEventListener('mouseup', handleEnd);
+      window.removeEventListener('mouseup', handleEnd);
       canvas.removeEventListener('touchstart', handleStart);
       canvas.removeEventListener('touchmove', handleMove);
-      canvas.removeEventListener('touchend', handleEnd);
+      window.removeEventListener('touchend', handleEnd);
     };
   }, [catsLeft]);
   
