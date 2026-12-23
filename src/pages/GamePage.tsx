@@ -100,6 +100,66 @@ const GamePage = () => {
     // Start the engine and renderer
     Engine.run(engine);
     Render.run(render);
+
+    // Draw slingshot bands, cat faces and dog faces on top of the physics bodies
+    Events.on(render, 'afterRender', () => {
+      const ctx = render.context;
+      const s = slingshotRef.current;
+      const cur = currentCatRef.current;
+
+      if (cur && isDraggingRef.current) {
+        ctx.strokeStyle = '#3B2A1A';
+        ctx.lineWidth = 5;
+        ctx.beginPath();
+        ctx.moveTo(s.x - 18, s.y - 20);
+        ctx.lineTo(cur.position.x, cur.position.y);
+        ctx.moveTo(s.x + 18, s.y - 20);
+        ctx.lineTo(cur.position.x, cur.position.y);
+        ctx.stroke();
+      }
+
+      catsRef.current.forEach((cat) => {
+        const r = (cat as any).circleRadius as number | undefined;
+        if (!r) return;
+        const { x, y } = cat.position;
+        const eye = r * 0.3;
+        ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath();
+        ctx.arc(x - r * 0.35, y - r * 0.15, eye, 0, Math.PI * 2);
+        ctx.arc(x + r * 0.35, y - r * 0.15, eye, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#000000';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.fillStyle = '#000000';
+        ctx.beginPath();
+        ctx.arc(x - r * 0.3, y - r * 0.12, eye * 0.45, 0, Math.PI * 2);
+        ctx.arc(x + r * 0.4, y - r * 0.12, eye * 0.45, 0, Math.PI * 2);
+        ctx.fill();
+        // Angry eyebrows
+        ctx.beginPath();
+        ctx.moveTo(x - r * 0.65, y - r * 0.5);
+        ctx.lineTo(x - r * 0.1, y - r * 0.35);
+        ctx.moveTo(x + r * 0.65, y - r * 0.5);
+        ctx.lineTo(x + r * 0.1, y - r * 0.35);
+        ctx.lineWidth = 3;
+        ctx.stroke();
+      });
+
+      dogsRef.current.forEach((dog) => {
+        const { x, y } = dog.position;
+        const w = dog.bounds.max.x - dog.bounds.min.x;
+        const h = dog.bounds.max.y - dog.bounds.min.y;
+        ctx.fillStyle = '#000000';
+        ctx.beginPath();
+        ctx.arc(x - w * 0.2, y - h * 0.15, 3, 0, Math.PI * 2);
+        ctx.arc(x + w * 0.2, y - h * 0.15, 3, 0, Math.PI * 2);
+        ctx.fill();
+        // Teeth
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(x - w * 0.15, y + h * 0.15, w * 0.3, h * 0.12);
+      });
+    });
     
     // Handle collisions
     Events.on(engine, 'collisionStart', (event) => {
@@ -112,6 +172,9 @@ const GamePage = () => {
           (bodyA.label === 'dog' && bodyB.label === 'cat')
         ) {
           const dog = bodyA.label === 'dog' ? bodyA : bodyB;
+          const cat = bodyA.label === 'cat' ? bodyA : bodyB;
+          // Only a hard hit knocks a dog out, like in Angry Birds
+          if (cat.speed < 3) return;
           
           // Remove the dog and update score
           setTimeout(() => {
