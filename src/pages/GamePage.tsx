@@ -313,7 +313,7 @@ const GamePage = () => {
       // Calculate launch velocity based on pull distance
       const dx = slingshot.x - cat.position.x;
       const dy = slingshot.y - cat.position.y;
-      const power = 0.15; // Adjust for desired power
+      const power = 0.09; // Max pull (150px) gives about 13px per frame launch speed
       
       // Make the cat dynamic and apply launch force
       Body.setStatic(cat, false);
