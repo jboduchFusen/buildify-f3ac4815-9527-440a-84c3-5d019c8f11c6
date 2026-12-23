@@ -499,6 +499,83 @@
   }
 }
 
+/* Level select page */
+.levels-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, hsl(var(--game-sky)) 0%, hsl(var(--primary)) 100%);
+  padding: 2rem 1rem;
+}
+
+.levels-page > .container {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.levels-page h1 {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: #ffffff;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+  margin-bottom: 1.5rem;
+}
+
+.levels-page .back-button {
+  margin-bottom: 2rem;
+}
+
+.levels-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+
+.level-card {
+  background: hsl(var(--background));
+  border-radius: 1rem;
+  padding: 1.25rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.level-card:not(.locked):hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+}
+
+.level-card.locked {
+  opacity: 0.6;
+}
+
+.level-card h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: hsl(var(--foreground));
+}
+
+.level-card p {
+  color: hsl(var(--muted-foreground));
+}
+
+.level-card .primary-button,
+.level-card .secondary-button {
+  margin-top: auto;
+}
+
+.level-card .primary-button {
+  background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--game-sky)));
+  color: hsl(var(--primary-foreground));
+}
+
+.level-card .primary-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
 /* Game page layout */
 .game-page {
   position: fixed;
